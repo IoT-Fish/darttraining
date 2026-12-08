@@ -5,8 +5,15 @@ import 'package:command_runner/command_runner.dart';
 const version = "0.1.0";
 
 void main(List<String> arguments) async {
-  var runner = CommandRunner();
-  await runner.run(arguments);
+  final verboseOption = Option(
+    'verbose',
+    type: OptionType.flag,
+    abbr: 'v',
+    help: 'Display extra logging info',
+  );
+
+  print('Defined option: ${verboseOption.name}');
+  print('Usage: ${verboseOption.usage}');
 }
 
 void printUsage() { // Add this new function
