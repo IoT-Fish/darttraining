@@ -1,19 +1,12 @@
 import 'dart:io';
 import 'package:http/http.dart' as http;
+import 'package:command_runner/command_runner.dart';
 
 const version = "0.1.0";
 
-void main(List<String> arguments) {
-  if (arguments.isEmpty || arguments.first == 'help') {
-    printUsage();
-  } else if (arguments.first == 'version') {
-    print("Version: $version");
-  } else if (arguments.first == 'wiki') {
-    final searchFor = arguments.length > 1 ? arguments.sublist(1) : null;
-    searchWiki(searchFor);
-  } else {
-    printUsage();
-  }
+void main(List<String> arguments) async {
+  var runner = CommandRunner();
+  await runner.run(arguments);
 }
 
 void printUsage() { // Add this new function
